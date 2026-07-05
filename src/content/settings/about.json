@@ -1,0 +1,19 @@
+{
+  "intro": "Zubacx combines design, engineering and strategy to help organisations across Africa transform the way they work.",
+  "story": "We are a customer-centric technology company built on a simple belief: technology should serve the business — not the other way around. Before we design anything, we invest in understanding how your organisation actually operates. We engage deeply, analyse the operational detail, and only then design solutions tailored to your environment. Working in agile cycles with continuous testing and feedback, we deliver technology that is relevant, cost-effective and built to last. Seventeen years on, that approach has taken us into eight countries and eight industries.",
+  "mission": "To bring the latest technological developments to market within our clients' local environments — ensuring relevance and optimal value in the most cost-effective manner.",
+  "vision": "To foster the well-being of our people, maximise customer satisfaction, optimise costs for shareholder returns, deliver meaningful technological advancement, and uphold our responsibility to the environment.",
+  "values": [
+    { "title": "Innovation", "description": "We continuously explore emerging technologies and trends to keep our clients ahead of the curve." },
+    { "title": "Expertise", "description": "Our specialists span software engineering, cybersecurity, data science and cloud architecture." },
+    { "title": "Scalability", "description": "We build solutions that grow with you — from ambitious startups to large enterprises." },
+    { "title": "Reliability", "description": "We deliver on time and on budget, without compromising on quality." },
+    { "title": "Integrity", "description": "We work transparently and hold ourselves to the highest ethical standards." }
+  ],
+  "pillars": [
+    { "title": "Innovation", "description": "Applying new thinking and new technology to old problems." },
+    { "title": "Trust", "description": "Long-term relationships built on transparency and delivery." },
+    { "title": "Growth", "description": "Helping our clients — and our people — reach further." },
+    { "title": "Impact", "description": "Technology that creates measurable value for business and society." }
+  ]
+}

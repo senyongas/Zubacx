@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import { formatDate } from '../../lib/site';
+
+const posts = (await getCollection('news')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const [lead, ...rest] = posts;
+---
+<Layout title="News" description="News, insights and perspectives from the Zubacx team.">
+  <PageHero
+    eyebrow="News & Insights"
+    title="Ideas, updates and perspectives."
+    subtitle="Notes from the team on the technology shaping banking, infrastructure and security across Africa."
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'News', href: '/news' }]}
+  />
+
+  <section class="section">
+    <div class="container-page">
+      {lead && (
+        <a href={`/news/${lead.id}`} class="reveal group mb-12 grid overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900 text-white lg:grid-cols-2">
+          <div class="relative min-h-[220px] overflow-hidden bg-navy-800">
+            <div class="grid-texture absolute inset-0 opacity-70"></div>
+            <div
+              class="absolute inset-0 opacity-60"
+              style="background: radial-gradient(circle at 30% 40%, #12a7ef55 0%, transparent 60%);"
+            >
+            </div>
+            <span class="absolute left-6 top-6 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              Featured
+            </span>
+          </div>
+          <div class="p-8 sm:p-10">
+            <time class="text-xs font-semibold uppercase tracking-wide text-accent-300">{formatDate(lead.data.date)}</time>
+            <h2 class="mt-3 text-2xl font-bold leading-snug sm:text-3xl">{lead.data.title}</h2>
+            <p class="mt-4 text-white/70">{lead.data.excerpt}</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-300">
+              Read article <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+        </a>
+      )}
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {rest.map((post) => (
+          <a href={`/news/${post.id}`} class="card card-hover reveal group flex flex-col">
+            <time class="text-xs font-semibold uppercase tracking-wide text-accent-600">{formatDate(post.data.date)}</time>
+            <h3 class="mt-3 text-lg font-semibold leading-snug text-navy-900 group-hover:text-accent-600">{post.data.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{post.data.excerpt}</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900">
+              Read more <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</Layout>

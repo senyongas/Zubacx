@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { categories, type CategoryKey } from '../lib/site';
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  icon: string;
+  category: CategoryKey;
+}
+const { href, title, summary, icon, category } = Astro.props;
+---
+<a href={href} class="card card-hover reveal group flex flex-col">
+  <div class="flex items-center justify-between">
+    <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-accent-400 transition-colors group-hover:bg-accent-500 group-hover:text-white">
+      <Icon name={icon} size={22} />
+    </span>
+    <Icon
+      name="arrow-up-right"
+      size={20}
+      class="text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-500"
+    />
+  </div>
+  <span class="mt-5 text-[0.7rem] font-semibold uppercase tracking-wider text-accent-600">
+    {categories[category].short}
+  </span>
+  <h3 class="mt-1.5 text-lg font-semibold text-navy-900">{title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate-600">{summary}</p>
+</a>

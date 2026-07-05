@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "country": "Kenya", "city": "Nairobi", "address": "Unit B2, 2nd Floor, Ridgeview Place, Ridgeways Road, Nairobi", "phone": "+254 723 128 888", "headOffice": true },
+    { "country": "Uganda", "city": "Kampala", "address": "Plot 58 Bukoto Street, Kampala", "phone": "+256 752 998 277", "headOffice": false },
+    { "country": "Rwanda", "city": "Kigali", "address": "KG5, Plot 72, Kigali", "phone": "+250 796 177 359", "headOffice": false },
+    { "country": "Burundi", "city": "Bujumbura", "address": "Rohero II, 273 Avenue de l'Amité, Bujumbura", "phone": "+250 788 300 480/1", "headOffice": false },
+    { "country": "Tanzania", "city": "Dar es Salaam", "address": "Conservation House, Plot 245, Ali Hassan Mwinyi Rd, Dar es Salaam", "phone": "+255 689 654 690", "headOffice": false },
+    { "country": "Ghana", "city": "Accra", "address": "4th Floor, 1 Airport Square, Airport City, Accra", "phone": "+233 267 874 747", "headOffice": false },
+    { "country": "Ethiopia", "city": "Addis Ababa", "address": "The Place Building, Cape Verde Street, Addis Ababa 8111", "phone": "+251 989 904 446", "headOffice": false },
+    { "country": "DR Congo", "city": "Kinshasa", "address": "SARL, 65 Avenue Lumumba, C/Manika, Kinshasa", "phone": "", "headOffice": false }
+  ]
+}

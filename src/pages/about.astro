@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTABand from '../components/CTABand.astro';
+import { aboutContent, siteSettings } from '../lib/site';
+
+const pillarIcons = ['sparkles', 'handshake', 'trending-up', 'target'];
+---
+<Layout title="About Us" description="Zubacx combines design, engineering and strategy to help organisations across Africa transform how they work.">
+  <PageHero
+    eyebrow="About Us"
+    title="Technology that serves the business."
+    subtitle={aboutContent.intro}
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }]}
+  />
+
+  <!-- Story -->
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2 class="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">Seventeen years of enabling possibilities</h2>
+        <p class="prose-content mt-6 text-lg">{aboutContent.story}</p>
+      </div>
+      <div class="reveal grid content-start gap-4">
+        {siteSettings.certifications?.map((c) => (
+          <div class="card flex items-center gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-500/10 text-accent-600">
+              <Icon name="award" size={20} />
+            </span>
+            <div>
+              <div class="font-semibold text-navy-900">{c.name}</div>
+              <div class="text-sm text-slate-600">Certified &amp; compliant</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section bg-mist-50">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <div class="reveal card border-l-4 border-l-accent-500">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-accent-400">
+          <Icon name="target" size={24} />
+        </span>
+        <h3 class="mt-5 text-2xl font-bold text-navy-900">Our Mission</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">{aboutContent.mission}</p>
+      </div>
+      <div class="reveal card border-l-4 border-l-accent-500">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-accent-400">
+          <Icon name="compass" size={24} />
+        </span>
+        <h3 class="mt-5 text-2xl font-bold text-navy-900">Our Vision</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">{aboutContent.vision}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="container-page">
+      <div class="reveal max-w-2xl">
+        <span class="eyebrow">What we stand for</span>
+        <h2 class="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">Core values</h2>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {aboutContent.values.map((v, i) => (
+          <div class="card card-hover reveal">
+            <span class="text-sm font-bold text-accent-500">0{i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">{v.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{v.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership pillars -->
+  <section class="section bg-navy-900 text-white">
+    <div class="container-page">
+      <div class="reveal max-w-2xl">
+        <span class="eyebrow !text-accent-300">How we partner</span>
+        <h2 class="mt-3 text-3xl font-bold sm:text-4xl">The pillars of every relationship</h2>
+        <p class="mt-4 text-lg text-white/70">
+          Four principles guide how we work alongside our clients — from first
+          conversation to long-term partnership.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {aboutContent.pillars.map((p, i) => (
+          <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-7">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-accent-500 text-white">
+              <Icon name={pillarIcons[i] ?? 'sparkles'} size={22} />
+            </span>
+            <h3 class="mt-5 text-lg font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">{p.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</Layout>

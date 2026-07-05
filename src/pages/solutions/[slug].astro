@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import { categories } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const solutions = await getCollection('solutions');
+  return solutions.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const meta = categories[entry.data.category];
+
+const related = (await getCollection('solutions'))
+  .filter((s) => s.data.category === entry.data.category && s.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title={entry.data.title} description={entry.data.summary}>
+  <PageHero
+    eyebrow={meta.label}
+    title={entry.data.title}
+    subtitle={entry.data.summary}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions' },
+      { label: entry.data.title, href: `/solutions/${entry.id}` },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+      <article class="reveal prose-content max-w-none text-lg">
+        <Content />
+      </article>
+
+      <aside class="reveal space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div class="card">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-accent-400">
+            <Icon name={entry.data.icon} size={22} />
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-navy-900">Talk to us about {entry.data.title}</h3>
+          <p class="mt-2 text-sm text-slate-600">Tell us your goal and we'll shape the right approach.</p>
+          <a href="/contact" class="btn-primary mt-5 w-full">Get in touch<Icon name="arrow-right" size={15} /></a>
+        </div>
+
+        {related.length > 0 && (
+          <div class="card">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">More in {meta.short}</h3>
+            <ul class="mt-3 space-y-1">
+              {related.map((s) => (
+                <li>
+                  <a href={`/solutions/${s.id}`} class="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-navy-900 transition-colors hover:bg-mist-100">
+                    {s.data.title}
+                    <Icon name="arrow-right" size={14} class="text-slate-400" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <CTABand />
+</Layout>

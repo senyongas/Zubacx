@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import { siteSettings, categories, categoryOrder, nav } from '../lib/site';
+import Icon from './Icon.astro';
+
+const solutions = (await getCollection('solutions')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const year = new Date().getFullYear();
+
+const socials = [
+  { name: 'linkedin', href: siteSettings.linkedin, label: 'LinkedIn' },
+  { name: 'facebook', href: siteSettings.facebook, label: 'Facebook' },
+  { name: 'twitter', href: siteSettings.x, label: 'X (Twitter)' },
+].filter((s) => s.href);
+---
+<footer class="relative overflow-hidden bg-navy-950 text-white">
+  <div class="grid-texture pointer-events-none absolute inset-0 opacity-60"></div>
+  <div class="container-page relative">
+    <div class="grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href="/" class="flex items-center gap-2.5 font-display text-xl font-bold">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent-500 text-navy-950">
+            <Icon name="layers" size={20} />
+          </span>
+          Zubacx
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+          We enable possibilities. Building, securing and optimizing technology
+          for banks, enterprises and public institutions across Africa.
+        </p>
+        <div class="mt-6 flex gap-2">
+          {socials.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              class="grid h-10 w-10 place-items-center rounded-full border border-white/12 text-white/70 transition-colors hover:border-accent-400 hover:text-accent-300"
+            >
+              <Icon name={s.name} size={18} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white/40">Solutions</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {categoryOrder.map((key) => (
+            <li>
+              <a href={`/solutions#${key}`} class="text-white/70 transition-colors hover:text-accent-300">
+                {categories[key].short}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/solutions" class="text-accent-300 transition-colors hover:text-accent-400">All solutions →</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white/40">Company</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {nav.filter((n) => !['Home', 'Solutions'].includes(n.label)).map((item) => (
+            <li>
+              <a href={item.href} class="text-white/70 transition-colors hover:text-accent-300">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white/40">Get in touch</h3>
+        <ul class="mt-4 space-y-3 text-sm text-white/70">
+          <li class="flex items-start gap-2.5">
+            <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-accent-400" />
+            <span>{siteSettings.headOffice}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon name="mail" size={17} class="shrink-0 text-accent-400" />
+            <a href={`mailto:${siteSettings.email}`} class="hover:text-accent-300">{siteSettings.email}</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon name="phone" size={17} class="shrink-0 text-accent-400" />
+            <a href={`tel:${siteSettings.phone.replace(/\s/g, '')}`} class="hover:text-accent-300">{siteSettings.phone}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-sm text-white/50 sm:flex-row">
+      <p>© {year} Zubacx. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {(siteSettings.certifications ?? []).map((c) => (
+          <span class="inline-flex items-center gap-1.5 text-white/45">
+            <Icon name="award" size={15} class="text-accent-400" />{c.name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

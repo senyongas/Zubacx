@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import { formatDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const more = (await getCollection('news'))
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+---
+<Layout title={entry.data.title} description={entry.data.excerpt}>
+  <article>
+    <header class="relative overflow-hidden bg-navy-900 text-white">
+      <div class="grid-texture pointer-events-none absolute inset-0 opacity-70"></div>
+      <div
+        class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-40 blur-3xl"
+        style="background: radial-gradient(circle, #12a7ef 0%, transparent 68%);"
+      >
+      </div>
+      <div class="container-page relative py-16 sm:py-20">
+        <nav class="mb-5 flex items-center gap-1.5 text-sm text-white/50" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-accent-300">Home</a>
+          <span class="text-white/25">/</span>
+          <a href="/news" class="hover:text-accent-300">News</a>
+        </nav>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-white/60">
+          <time class="font-semibold text-accent-300">{formatDate(entry.data.date)}</time>
+          <span class="text-white/25">•</span>
+          <span>{entry.data.author}</span>
+        </div>
+        <h1 class="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-5xl">{entry.data.title}</h1>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="container-page">
+        <div class="prose-content reveal mx-auto max-w-3xl text-lg">
+          <Content />
+        </div>
+
+        <div class="mx-auto mt-12 max-w-3xl border-t border-navy-900/10 pt-8">
+          <a href="/news" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-600 hover:text-accent-500">
+            <Icon name="arrow-right" size={16} class="rotate-180" /> Back to all news
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="section bg-mist-50 pt-0">
+      <div class="container-page">
+        <h2 class="reveal text-2xl font-bold text-navy-900">Keep reading</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {more.map((post) => (
+            <a href={`/news/${post.id}`} class="card card-hover reveal group flex flex-col">
+              <time class="text-xs font-semibold uppercase tracking-wide text-accent-600">{formatDate(post.data.date)}</time>
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-navy-900 group-hover:text-accent-600">{post.data.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">{post.data.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABand />
+</Layout>

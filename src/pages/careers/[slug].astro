@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { siteSettings } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const roles = await getCollection('careers');
+  return roles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const typeLabels: Record<string, string> = {
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+  contract: 'Contract',
+  internship: 'Internship',
+};
+const subject = encodeURIComponent(`Application: ${entry.data.title}`);
+---
+<Layout title={entry.data.title} description={`${entry.data.title} — ${entry.data.location}. Join the Zubacx team.`}>
+  <PageHero
+    eyebrow="Careers"
+    title={entry.data.title}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Careers', href: '/careers' },
+      { label: entry.data.title, href: `/careers/${entry.id}` },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-16">
+      <article class="reveal prose-content max-w-none text-lg">
+        <Content />
+      </article>
+
+      <aside class="reveal space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div class="card">
+          <dl class="space-y-4 text-sm">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Location</dt>
+              <dd class="mt-1 flex items-center gap-2 font-medium text-navy-900">
+                <Icon name="map-pin" size={16} class="text-accent-500" />{entry.data.location}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Type</dt>
+              <dd class="mt-1 flex items-center gap-2 font-medium text-navy-900">
+                <Icon name="users" size={16} class="text-accent-500" />{typeLabels[entry.data.type]}
+              </dd>
+            </div>
+          </dl>
+          <a href={`mailto:${siteSettings.email}?subject=${subject}`} class="btn-primary mt-6 w-full">
+            Apply now<Icon name="arrow-right" size={15} />
+          </a>
+          <a href="/careers" class="mt-3 flex w-full items-center justify-center text-sm font-semibold text-slate-600 hover:text-navy-900">
+            View all roles
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>

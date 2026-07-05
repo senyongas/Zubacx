@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import { categories, categoryOrder } from '../../lib/site';
+
+const solutions = (await getCollection('solutions')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const grouped = categoryOrder.map((key) => ({
+  key,
+  meta: categories[key],
+  items: solutions.filter((s) => s.data.category === key),
+}));
+---
+<Layout title="Solutions" description="Explore Zubacx solutions across banking & financial technology, infrastructure & power, and security & facility management.">
+  <PageHero
+    eyebrow="Our Solutions"
+    title="Solutions engineered for how you actually operate."
+    subtitle="Three practices spanning banking and financial technology, infrastructure and power, and security and facility management — each built to solve real operational problems."
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions' }]}
+  />
+
+  <!-- Category nav -->
+  <div class="sticky top-[4.5rem] z-30 border-b border-navy-900/10 bg-white/85 backdrop-blur">
+    <div class="container-page flex gap-2 overflow-x-auto py-3">
+      {grouped.map((g) => (
+        <a href={`#${g.key}`} class="whitespace-nowrap rounded-full border border-navy-900/12 px-4 py-1.5 text-sm font-medium text-navy-900 transition-colors hover:border-accent-400 hover:text-accent-600">
+          {g.meta.short}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  {grouped.map((g, idx) => (
+    <section id={g.key} class:list={['section scroll-mt-32', idx % 2 === 1 && 'bg-mist-50']}>
+      <div class="container-page">
+        <div class="reveal flex items-start gap-4">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy-900 text-accent-400">
+            <Icon name={g.meta.icon} size={26} />
+          </span>
+          <div>
+            <h2 class="text-2xl font-bold text-navy-900 sm:text-3xl">{g.meta.label}</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">{g.meta.blurb}</p>
+          </div>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((s) => (
+            <SolutionCard
+              href={`/solutions/${s.id}`}
+              title={s.data.title}
+              summary={s.data.summary}
+              icon={s.data.icon}
+              category={s.data.category}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CTABand />
+</Layout>

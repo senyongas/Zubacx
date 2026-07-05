@@ -1,0 +1,255 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SolutionCard from '../components/SolutionCard.astro';
+import CTABand from '../components/CTABand.astro';
+import {
+  homepage,
+  aboutContent,
+  industryList,
+  officeList,
+  categories,
+  categoryOrder,
+  formatDate,
+} from '../lib/site';
+
+const allSolutions = (await getCollection('solutions')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = allSolutions.filter((s) => s.data.featured).slice(0, 6);
+
+const news = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const stats = [
+  { value: homepage.statYears, suffix: '+', label: 'Years of experience' },
+  { value: homepage.statCountries, suffix: '', label: 'Countries across Africa' },
+  { value: homepage.statIndustries, suffix: '', label: 'Industries served' },
+  { value: '3', suffix: '', label: 'Core practices' },
+];
+---
+<Layout title="Zubacx" description="Zubacx enables possibilities — banking, infrastructure, power and security technology for organisations across Africa. Build. Secure. Optimize.">
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-navy-900 text-white">
+    <div class="grid-texture pointer-events-none absolute inset-0 opacity-70"></div>
+    <div
+      class="pointer-events-none absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full opacity-50 blur-3xl"
+      style="background: radial-gradient(circle, #12a7ef 0%, transparent 65%);"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute -bottom-56 right-0 h-[34rem] w-[34rem] rounded-full opacity-30 blur-3xl"
+      style="background: radial-gradient(circle, #163257 0%, transparent 70%);"
+    >
+    </div>
+
+    <div class="container-page relative pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-300">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
+          </span>
+          {homepage.heroEyebrow}
+        </span>
+
+        <h1 class="mt-7 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+          {homepage.heroHeading.split('.').filter(Boolean).map((word, i) => (
+            <span class:list={[i === 1 && 'text-accent-400', i === 2 && 'text-accent-300']}>
+              {word.trim()}<span class="text-accent-500">.</span>{' '}
+            </span>
+          ))}
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
+          {homepage.heroSubtext}
+        </p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="/solutions" class="btn-primary">{homepage.heroPrimaryCta}<Icon name="arrow-right" size={16} /></a>
+          <a href="/contact" class="btn-outline">{homepage.heroSecondaryCta}</a>
+        </div>
+      </div>
+
+      <!-- Stat strip -->
+      <div class="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+        {stats.map((s) => (
+          <div class="bg-navy-900/80 px-6 py-7 text-center backdrop-blur">
+            <div class="font-display text-4xl font-bold text-white">{s.value}<span class="text-accent-400">{s.suffix}</span></div>
+            <div class="mt-1 text-xs uppercase tracking-wide text-white/50">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution pillars -->
+  <section class="section">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="What we do"
+        title="Three practices, one partner"
+        intro={homepage.solutionsIntro}
+      />
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {categoryOrder.map((key) => {
+          const meta = categories[key];
+          const count = allSolutions.filter((s) => s.data.category === key).length;
+          return (
+            <a href={`/solutions#${key}`} class="card card-hover reveal group flex flex-col">
+              <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-900 text-accent-400 transition-colors group-hover:bg-accent-500 group-hover:text-white">
+                <Icon name={meta.icon} size={26} />
+              </span>
+              <h3 class="mt-6 text-xl font-semibold text-navy-900">{meta.label}</h3>
+              <p class="mt-3 flex-1 text-slate-600">{meta.blurb}</p>
+              <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600">
+                {count} solutions <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured solutions -->
+  <section class="section bg-mist-50">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading eyebrow="Featured" title="Solutions in the spotlight" />
+        <a href="/solutions" class="btn-ghost reveal">View all solutions<Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((s) => (
+          <SolutionCard
+            href={`/solutions/${s.id}`}
+            title={s.data.title}
+            summary={s.data.summary}
+            icon={s.data.icon}
+            category={s.data.category}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section">
+    <div class="container-page">
+      <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            eyebrow="Why Zubacx"
+            title="Local understanding. Genuine engineering depth."
+            intro={homepage.whyIntro}
+          />
+          <div class="reveal mt-8 rounded-2xl border border-navy-900/10 bg-navy-900 p-7 text-white">
+            <Icon name="quote" size={28} class="text-accent-400" />
+            <p class="mt-4 text-lg leading-relaxed text-white/85">
+              Technology should serve the business — not the other way around.
+            </p>
+            <p class="mt-4 text-sm text-white/50">Our founding principle, since day one.</p>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {aboutContent.values.map((v, i) => (
+            <div class="card reveal">
+              <div class="flex items-center gap-3">
+                <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent-500/10 text-accent-600 text-sm font-bold">
+                  0{i + 1}
+                </span>
+                <h3 class="text-base font-semibold text-navy-900">{v.title}</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">{v.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section bg-mist-50">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Industries"
+        title="Trusted across sectors"
+        intro="From banking halls to airport terminals, our solutions run where reliability is non-negotiable."
+      />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {industryList.map((ind) => (
+          <div class="card card-hover reveal">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-navy-900 text-accent-400">
+              <Icon name={ind.icon} size={20} />
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-navy-900">{ind.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{ind.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pan-African presence -->
+  <section class="section">
+    <div class="container-page">
+      <div class="reveal relative overflow-hidden rounded-3xl bg-navy-950 text-white">
+        <div class="grid-texture pointer-events-none absolute inset-0 opacity-60"></div>
+        <div class="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+          <div>
+            <span class="eyebrow !text-accent-300"><Icon name="globe" size={15} /> Pan-African presence</span>
+            <h2 class="mt-3 text-3xl font-bold sm:text-4xl">One team, eight countries.</h2>
+            <p class="mt-4 text-white/70">
+              We deliver and support on the ground — with local teams who understand
+              the market, the regulation and the reality of your operations.
+            </p>
+            <a href="/contact" class="btn-light mt-7">Find your nearest office<Icon name="arrow-right" size={16} /></a>
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {officeList.map((o) => (
+              <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-4 text-center">
+                <div class="text-sm font-semibold text-white">{o.country}</div>
+                <div class="mt-0.5 text-xs text-white/45">{o.city}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest news -->
+  {news.length > 0 && (
+    <section class="section bg-mist-50">
+      <div class="container-page">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading eyebrow="Insights" title="Latest from Zubacx" />
+          <a href="/news" class="btn-ghost reveal">All news<Icon name="arrow-right" size={16} /></a>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {news.map((post) => (
+            <a href={`/news/${post.id}`} class="card card-hover reveal group flex flex-col">
+              <time class="text-xs font-semibold uppercase tracking-wide text-accent-600">
+                {formatDate(post.data.date)}
+              </time>
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-navy-900 group-hover:text-accent-600">
+                {post.data.title}
+              </h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{post.data.excerpt}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900">
+                Read more <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABand />
+</Layout>

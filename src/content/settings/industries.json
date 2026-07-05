@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "name": "Finance & Banking", "icon": "landmark", "summary": "Core banking, payments, compliance and cash systems for banks, SACCOs and microfinance institutions." },
+    { "name": "Telecommunication", "icon": "radio-tower", "summary": "Network infrastructure and enterprise systems that keep operators connected and reliable." },
+    { "name": "Government & Public Sector", "icon": "building", "summary": "Citizen-facing services, queue management and secure infrastructure for public institutions." },
+    { "name": "Manufacturing & Supply Chain", "icon": "factory", "summary": "Operational technology, metering and connectivity for plants and distribution networks." },
+    { "name": "Healthcare", "icon": "stethoscope", "summary": "Patient flow, scheduling and secure network systems for hospitals and clinics." },
+    { "name": "Retail & E-commerce", "icon": "shopping-bag", "summary": "Payment acceptance, queue management and analytics for modern retail experiences." },
+    { "name": "Power & Utilities", "icon": "zap", "summary": "Advanced metering, clean power and infrastructure for utilities and large consumers." },
+    { "name": "Airports & Aviation", "icon": "plane", "summary": "Integrated systems for passenger flow, security and resource management at aviation hubs." }
+  ]
+}

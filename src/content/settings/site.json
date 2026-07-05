@@ -1,0 +1,13 @@
+{
+  "email": "info@zubacx.com",
+  "phone": "+254 723 128 888",
+  "headOffice": "Unit B2, 2nd Floor, Ridgeview Place, Ridgeways Road, Nairobi, Kenya",
+  "linkedin": "https://www.linkedin.com/company/zubacx",
+  "facebook": "https://www.facebook.com/zubacx",
+  "x": "https://x.com/zubacx",
+  "certifications": [
+    { "name": "PCI-DSS" },
+    { "name": "ISO 9001:2015" },
+    { "name": "Microsoft Solutions Partner" }
+  ]
+}

@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { siteSettings } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+const {
+  title,
+  description = 'Zubacx is a pan-African technology company enabling banking, infrastructure, power and security solutions. Build. Secure. Optimize.',
+  image = '/og-default.svg',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const fullTitle = title === 'Zubacx' ? title : `${title} — Zubacx`;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Zubacx',
+  url: Astro.site?.toString(),
+  email: siteSettings.email,
+  telephone: siteSettings.phone,
+  slogan: 'We Enable Possibilities',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteSettings.headOffice,
+    addressLocality: 'Nairobi',
+    addressCountry: 'KE',
+  },
+  sameAs: [siteSettings.linkedin, siteSettings.facebook, siteSettings.x].filter(Boolean),
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href={canonical} />
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#0a1a2f" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Zubacx" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, Astro.site).toString()} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.site).toString()} />
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />

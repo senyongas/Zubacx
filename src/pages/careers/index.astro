@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { aboutContent, siteSettings } from '../../lib/site';
+
+const roles = (await getCollection('careers'))
+  .filter((r) => r.data.status === 'open')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const typeLabels: Record<string, string> = {
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+  contract: 'Contract',
+  internship: 'Internship',
+};
+---
+<Layout title="Careers" description="Join Zubacx and build technology that matters, across Africa's most interesting problems.">
+  <PageHero
+    eyebrow="Careers"
+    title="Build technology that matters."
+    subtitle="We're a team of engineers, strategists and problem-solvers enabling possibilities across Africa. If that sounds like you, we'd love to talk."
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Careers', href: '/careers' }]}
+  />
+
+  <!-- Why join -->
+  <section class="section">
+    <div class="container-page">
+      <div class="reveal max-w-2xl">
+        <span class="eyebrow">Why Zubacx</span>
+        <h2 class="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">Work that reaches further</h2>
+        <p class="mt-4 text-lg text-slate-600">The same values that guide our work guide how we treat our people.</p>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {aboutContent.values.map((v, i) => (
+          <div class="card reveal">
+            <span class="text-sm font-bold text-accent-500">0{i + 1}</span>
+            <h3 class="mt-2 text-base font-semibold text-navy-900">{v.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{v.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Open roles -->
+  <section class="section bg-mist-50">
+    <div class="container-page">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="eyebrow">Open positions</span>
+          <h2 class="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">Current openings</h2>
+        </div>
+        <span class="rounded-full bg-navy-900 px-4 py-1.5 text-sm font-semibold text-white">
+          {roles.length} {roles.length === 1 ? 'role' : 'roles'} open
+        </span>
+      </div>
+
+      {roles.length > 0 ? (
+        <div class="mt-10 space-y-4">
+          {roles.map((role) => (
+            <a href={`/careers/${role.id}`} class="card card-hover reveal group flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-semibold text-navy-900 group-hover:text-accent-600">{role.data.title}</h3>
+                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                  <span class="inline-flex items-center gap-1.5"><Icon name="map-pin" size={15} class="text-accent-500" />{role.data.location}</span>
+                  <span class="inline-flex items-center gap-1.5"><Icon name="users" size={15} class="text-accent-500" />{typeLabels[role.data.type]}</span>
+                </div>
+              </div>
+              <span class="btn-ghost shrink-0 self-start sm:self-auto">View role<Icon name="arrow-right" size={15} /></span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="reveal mt-10 card text-center">
+          <p class="text-slate-600">We don't have any open roles right now — but we're always keen to meet great people.</p>
+        </div>
+      )}
+
+      <div class="reveal mt-10 rounded-2xl border border-navy-900/10 bg-white p-8 text-center">
+        <h3 class="text-xl font-semibold text-navy-900">Don't see the right role?</h3>
+        <p class="mx-auto mt-2 max-w-lg text-slate-600">
+          Send us your CV and a note about what you'd like to work on. We'll keep you in mind.
+        </p>
+        <a href={`mailto:${siteSettings.email}?subject=Open application`} class="btn-primary mt-6">
+          Send an open application<Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
