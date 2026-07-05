@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { nav, categories, categoryOrder } from '../lib/site';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
 const solutions = (await getCollection('solutions')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -20,13 +21,10 @@ const isActive = (href: string) =>
   <div class="container-page">
     <div
       id="header-shell"
-      class="mt-3 flex items-center justify-between gap-4 rounded-full border border-white/10 bg-navy-900/80 px-5 py-2.5 text-white backdrop-blur-xl transition-all duration-300"
+      class="mt-3 flex items-center justify-between gap-4 rounded-full border border-navy-900/10 bg-white/85 px-4 py-2 text-navy-900 shadow-sm shadow-navy-900/5 backdrop-blur-xl transition-all duration-300 sm:px-5"
     >
-      <a href="/" class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-        <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent-500 text-navy-950">
-          <Icon name="layers" size={18} />
-        </span>
-        Zubacx
+      <a href="/" class="flex items-center" aria-label="Zubacx home">
+        <Logo variant="color" class="h-9 sm:h-10" />
       </a>
 
       <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -37,7 +35,7 @@ const isActive = (href: string) =>
                 href={item.href}
                 class:list={[
                   'flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
-                  isActive(item.href) ? 'text-accent-300' : 'text-white/80 hover:text-white',
+                  isActive(item.href) ? 'text-accent-600' : 'text-navy-700 hover:text-navy-900',
                 ]}
                 aria-haspopup="true"
               >
@@ -76,7 +74,7 @@ const isActive = (href: string) =>
               href={item.href}
               class:list={[
                 'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
-                isActive(item.href) ? 'text-accent-300' : 'text-white/80 hover:text-white',
+                isActive(item.href) ? 'text-accent-600' : 'text-navy-700 hover:text-navy-900',
               ]}
             >
               {item.label}
@@ -94,7 +92,7 @@ const isActive = (href: string) =>
 
       <button
         id="menu-toggle"
-        class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white lg:hidden"
+        class="grid h-10 w-10 place-items-center rounded-full border border-navy-900/15 text-navy-900 lg:hidden"
         aria-label="Open menu"
         aria-expanded="false"
       >
@@ -105,11 +103,11 @@ const isActive = (href: string) =>
 
   <!-- Mobile drawer -->
   <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden">
-    <div id="mobile-backdrop" class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-[86%] max-w-sm overflow-y-auto bg-navy-900 p-6 text-white shadow-2xl">
+    <div id="mobile-backdrop" class="absolute inset-0 bg-navy-950/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-[86%] max-w-sm overflow-y-auto bg-white p-6 text-navy-900 shadow-2xl">
       <div class="flex items-center justify-between">
-        <span class="font-display text-lg font-bold">Menu</span>
-        <button id="menu-close" class="grid h-10 w-10 place-items-center rounded-full border border-white/15" aria-label="Close menu">
+        <Logo variant="color" class="h-9" />
+        <button id="menu-close" class="grid h-10 w-10 place-items-center rounded-full border border-navy-900/15" aria-label="Close menu">
           <Icon name="x" size={20} />
         </button>
       </div>
@@ -119,7 +117,7 @@ const isActive = (href: string) =>
             href={item.href}
             class:list={[
               'rounded-xl px-4 py-3 text-base font-medium transition-colors',
-              isActive(item.href) ? 'bg-white/10 text-accent-300' : 'text-white/85 hover:bg-white/5',
+              isActive(item.href) ? 'bg-accent-500/10 text-accent-600' : 'text-navy-700 hover:bg-mist-100',
             ]}
           >
             {item.label}
@@ -135,8 +133,8 @@ const isActive = (href: string) =>
   const header = document.getElementById('header-shell');
   const onScroll = () => {
     if (!header) return;
-    header.classList.toggle('shadow-xl', window.scrollY > 12);
-    header.classList.toggle('shadow-navy-900/30', window.scrollY > 12);
+    header.classList.toggle('shadow-lg', window.scrollY > 12);
+    header.classList.toggle('shadow-navy-900/10', window.scrollY > 12);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

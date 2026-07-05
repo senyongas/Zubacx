@@ -1,0 +1,23 @@
+---
+interface Props {
+  variant?: 'color' | 'white';
+  class?: string;
+}
+const { variant = 'color', class: className = 'h-10' } = Astro.props;
+---
+<img
+  src="/brand/zubacx-logo.png"
+  alt="Zubacx — Enabling Possibilities"
+  width="900"
+  height="434"
+  class:list={['w-auto', className, variant === 'white' && 'logo--white']}
+  loading="eager"
+  decoding="async"
+/>
+
+<style>
+  .logo--white {
+    /* Reversed (knockout) logo for dark surfaces */
+    filter: brightness(0) invert(1);
+  }
+</style>

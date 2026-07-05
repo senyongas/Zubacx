@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { siteSettings, categories, categoryOrder, nav } from '../lib/site';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
 const solutions = (await getCollection('solutions')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -19,11 +20,8 @@ const socials = [
   <div class="container-page relative">
     <div class="grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
-        <a href="/" class="flex items-center gap-2.5 font-display text-xl font-bold">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent-500 text-navy-950">
-            <Icon name="layers" size={20} />
-          </span>
-          Zubacx
+        <a href="/" class="inline-flex items-center" aria-label="Zubacx home">
+          <Logo variant="white" class="h-11" />
         </a>
         <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
           We enable possibilities. Building, securing and optimizing technology

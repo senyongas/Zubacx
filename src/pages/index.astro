@@ -8,6 +8,7 @@ import CTABand from '../components/CTABand.astro';
 import {
   homepage,
   aboutContent,
+  siteSettings,
   industryList,
   officeList,
   categories,
@@ -19,6 +20,13 @@ const allSolutions = (await getCollection('solutions')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const featured = allSolutions.filter((s) => s.data.featured).slice(0, 6);
+
+// Service pillars used to headline the hero
+const showcase = categoryOrder.map((key) => ({
+  key,
+  meta: categories[key],
+  items: allSolutions.filter((s) => s.data.category === key),
+}));
 
 const news = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -36,48 +44,99 @@ const stats = [
   <section class="relative overflow-hidden bg-navy-900 text-white">
     <div class="grid-texture pointer-events-none absolute inset-0 opacity-70"></div>
     <div
-      class="pointer-events-none absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full opacity-50 blur-3xl"
+      class="pointer-events-none absolute -left-40 -top-48 h-[34rem] w-[34rem] rounded-full opacity-50 blur-3xl"
       style="background: radial-gradient(circle, #12a7ef 0%, transparent 65%);"
     >
     </div>
     <div
-      class="pointer-events-none absolute -bottom-56 right-0 h-[34rem] w-[34rem] rounded-full opacity-30 blur-3xl"
+      class="pointer-events-none absolute -bottom-56 right-0 h-[36rem] w-[36rem] rounded-full opacity-30 blur-3xl"
       style="background: radial-gradient(circle, #163257 0%, transparent 70%);"
     >
     </div>
 
-    <div class="container-page relative pt-16 pb-20 sm:pt-24 sm:pb-28">
-      <div class="mx-auto max-w-3xl text-center">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-300">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
-          </span>
-          {homepage.heroEyebrow}
-        </span>
-
-        <h1 class="mt-7 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-          {homepage.heroHeading.split('.').filter(Boolean).map((word, i) => (
-            <span class:list={[i === 1 && 'text-accent-400', i === 2 && 'text-accent-300']}>
-              {word.trim()}<span class="text-accent-500">.</span>{' '}
+    <div class="container-page relative pt-14 pb-16 sm:pt-16 sm:pb-20">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <!-- Left: message -->
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
             </span>
-          ))}
-        </h1>
+            {homepage.heroEyebrow}
+          </span>
 
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
-          {homepage.heroSubtext}
-        </p>
+          <h1 class="mt-6 font-display text-5xl font-bold leading-[1.03] tracking-tight sm:text-6xl xl:text-7xl">
+            {homepage.heroHeading.split('.').filter(Boolean).map((word, i) => (
+              <span class:list={[i === 1 && 'text-accent-400', i === 2 && 'text-accent-300']}>
+                {word.trim()}<span class="text-accent-500">.</span>{' '}
+              </span>
+            ))}
+          </h1>
 
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/solutions" class="btn-primary">{homepage.heroPrimaryCta}<Icon name="arrow-right" size={16} /></a>
-          <a href="/contact" class="btn-outline">{homepage.heroSecondaryCta}</a>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+            {homepage.heroSubtext}
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="/solutions" class="btn-primary">{homepage.heroPrimaryCta}<Icon name="arrow-right" size={16} /></a>
+            <a href="/contact" class="btn-outline">{homepage.heroSecondaryCta}</a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/45">
+            <span class="font-semibold uppercase tracking-wider text-white/55">Certified &amp; compliant</span>
+            {siteSettings.certifications?.map((c) => (
+              <span class="inline-flex items-center gap-1.5">
+                <Icon name="award" size={14} class="text-accent-400" />{c.name}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: service showcase -->
+        <div class="relative">
+          <div class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
+            <span class="h-px w-6 bg-accent-400"></span> What we do
+          </div>
+          <div class="flex flex-col gap-3">
+            {showcase.map((group) => (
+              <a
+                href={`/solutions#${group.key}`}
+                class="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-all duration-300 hover:border-accent-400/50 hover:bg-white/[0.07]"
+              >
+                <div class="flex items-start gap-4">
+                  <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-500/15 text-accent-300 transition-colors group-hover:bg-accent-500 group-hover:text-white">
+                    <Icon name={group.meta.icon} size={24} />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="text-base font-semibold text-white">{group.meta.short}</h2>
+                      <Icon name="arrow-up-right" size={18} class="shrink-0 text-white/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-300" />
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                      {group.items.slice(0, 3).map((s) => (
+                        <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-[0.72rem] text-white/70">
+                          {s.data.title}
+                        </span>
+                      ))}
+                      {group.items.length > 3 && (
+                        <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-[0.72rem] text-accent-300">
+                          +{group.items.length - 3} more
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
       <!-- Stat strip -->
-      <div class="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+      <div class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
         {stats.map((s) => (
-          <div class="bg-navy-900/80 px-6 py-7 text-center backdrop-blur">
+          <div class="bg-navy-900/80 px-6 py-6 text-center backdrop-blur">
             <div class="font-display text-4xl font-bold text-white">{s.value}<span class="text-accent-400">{s.suffix}</span></div>
             <div class="mt-1 text-xs uppercase tracking-wide text-white/50">{s.label}</div>
           </div>
