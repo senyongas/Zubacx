@@ -3,6 +3,7 @@ import home from '../content/settings/home.json';
 import about from '../content/settings/about.json';
 import industries from '../content/settings/industries.json';
 import offices from '../content/settings/offices.json';
+import partners from '../content/settings/partners.json';
 
 // The real production hostname. The site is only marked indexable when served
 // from here; every other host (the temporary review domain, Netlify preview
@@ -15,6 +16,16 @@ export const homepage = home;
 export const aboutContent = about;
 export const industryList = industries.items;
 export const officeList = offices.items;
+export const partnersContent = partners;
+export const partnerList = partners.items;
+
+// Keystatic's image field stores a bare filename; hand-authored entries may use
+// a full public path. Normalise either form to a usable URL.
+export function partnerLogoSrc(logo: string): string {
+  return logo.startsWith('/') || logo.startsWith('http')
+    ? logo
+    : `/brand/partners/${logo}`;
+}
 
 export type CategoryKey = 'banking' | 'infrastructure' | 'security';
 

@@ -1,0 +1,11 @@
+{
+  "heading": "Trusted technology partners",
+  "intro": "We deliver alongside the world-class technology brands our clients already trust.",
+  "items": [
+    { "name": "Eaton", "logo": "/brand/partners/eaton.png", "url": "https://www.eaton.com" },
+    { "name": "GRG Banking", "logo": "/brand/partners/grg.png", "url": "https://www.grgbanking.com" },
+    { "name": "Himel", "logo": "/brand/partners/himel.png", "url": "https://www.himel.com" },
+    { "name": "Ingenico", "logo": "/brand/partners/ingenico.png", "url": "https://www.ingenico.com" },
+    { "name": "iSpiral", "logo": "/brand/partners/ispiral.png", "url": "https://www.ispiral.com" }
+  ]
+}

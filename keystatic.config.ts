@@ -31,7 +31,7 @@ export default config({
     },
     navigation: {
       Content: ['solutions', 'news', 'careers'],
-      Company: ['industries', 'offices'],
+      Company: ['industries', 'offices', 'partners'],
       Settings: ['siteSettings', 'homepage', 'about'],
     },
   },
@@ -205,6 +205,32 @@ export default config({
             headOffice: fields.checkbox({ label: 'Head office', defaultValue: false }),
           }),
           { label: 'Offices', itemLabel: (p) => p.fields.country.value },
+        ),
+      },
+    }),
+    partners: singleton({
+      label: 'Partners',
+      path: 'src/content/settings/partners',
+      format: { data: 'json' },
+      schema: {
+        heading: fields.text({ label: 'Section heading', defaultValue: 'Trusted technology partners' }),
+        intro: fields.text({
+          label: 'Section intro',
+          multiline: true,
+          defaultValue:
+            'We deliver alongside the world-class technology brands our clients already trust.',
+        }),
+        items: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Partner name' }),
+            logo: fields.image({
+              label: 'Logo',
+              directory: 'public/brand/partners',
+              publicPath: '/brand/partners/',
+            }),
+            url: fields.url({ label: 'Website (optional)' }),
+          }),
+          { label: 'Partners', itemLabel: (p) => p.fields.name.value },
         ),
       },
     }),
