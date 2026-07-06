@@ -5,3 +5,6 @@ dist/
 *.log
 .env
 .netlify/
+
+# Loose source assets dropped into the project (kept locally, not part of the site)
+/Partners/
