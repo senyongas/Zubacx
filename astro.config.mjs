@@ -11,8 +11,12 @@ import netlify from '@astrojs/netlify';
 //
 // To run the admin on a plain Node host instead, swap this adapter for
 // @astrojs/node ({ mode: 'standalone' }); no other code changes are needed.
+// Temporary review domain until the client approves the site. Switch this to
+// `https://zubacx.com` at launch — canonical URLs, sitemap, Open Graph tags and
+// search-engine indexing all key off this value (see PRODUCTION_HOSTNAME in
+// src/lib/site.ts: the site stays `noindex` on any non-production domain).
 export default defineConfig({
-  site: 'https://zubacx.com',
+  site: 'https://zubacx.cloudandpillar.tech',
   output: 'static',
   adapter: netlify(),
   integrations: [react(), mdx(), sitemap(), keystatic()],

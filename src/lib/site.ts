@@ -4,6 +4,12 @@ import about from '../content/settings/about.json';
 import industries from '../content/settings/industries.json';
 import offices from '../content/settings/offices.json';
 
+// The real production hostname. The site is only marked indexable when served
+// from here; every other host (the temporary review domain, Netlify preview
+// URLs, localhost) is served `noindex` so it stays out of search results until
+// launch. See BaseHead.astro and src/pages/robots.txt.ts.
+export const PRODUCTION_HOSTNAME = 'zubacx.com';
+
 export const siteSettings = site;
 export const homepage = home;
 export const aboutContent = about;

@@ -139,9 +139,30 @@ Render / Railway / Fly / a VPS). Nothing else changes.
 editor saves in /keystatic  →  commit to GitHub  →  host rebuild  →  live site
 ```
 
+## Domains & indexing
+
+The site is currently served from the review domain
+**`https://zubacx.cloudandpillar.tech`** (set as `site` in `astro.config.mjs`).
+
+Indexing is automatic and keyed to `PRODUCTION_HOSTNAME` in `src/lib/site.ts`:
+
+- On any host that isn't `zubacx.com` (the review domain, Netlify previews,
+  localhost) the pages emit `noindex, nofollow` and `robots.txt` disallows all
+  crawling — so the unapproved build stays out of search results.
+- **At launch:** change `site` in `astro.config.mjs` to `https://zubacx.com`.
+  Canonical URLs, Open Graph tags, the sitemap and `robots.txt` all switch to the
+  live domain and the site becomes indexable — no other edits needed.
+
+In Netlify, add `zubacx.cloudandpillar.tech` under **Domain management** and point
+its DNS (a `CNAME` to the Netlify site) so the review URL resolves.
+
+> When creating the Keystatic GitHub App, set its callback / homepage URL to the
+> domain the admin is served from (`https://zubacx.cloudandpillar.tech`) so GitHub
+> login works in production; add `http://localhost:4321` too if you want to test
+> GitHub mode locally.
+
 ## Deployment notes
 
-- Set the canonical URL in `astro.config.mjs` (`site:`) before going live.
 - The contact form opens the visitor's mail client (no backend). To capture
   submissions server-side, point the form at a service like Formspree or add a
   serverless function.

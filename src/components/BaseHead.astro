@@ -2,7 +2,7 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { siteSettings } from '../lib/site';
+import { siteSettings, PRODUCTION_HOSTNAME } from '../lib/site';
 
 interface Props {
   title: string;
@@ -17,6 +17,10 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const fullTitle = title === 'Zubacx' ? title : `${title} — Zubacx`;
+
+// Only allow indexing on the real production domain. Any review/preview host
+// stays out of search results until launch.
+const indexable = Astro.site?.hostname === PRODUCTION_HOSTNAME;
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -40,6 +44,7 @@ const orgJsonLd = {
 <meta name="generator" content={Astro.generator} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href={canonical} />
+<meta name="robots" content={indexable ? 'index, follow' : 'noindex, nofollow'} />
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
