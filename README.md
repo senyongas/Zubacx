@@ -83,7 +83,7 @@ a **GitHub App** to authenticate them and commit their edits. Set this up once.
 ### 1. Put the repo on GitHub
 
 ```bash
-git remote add origin git@github.com:<owner>/zubacx.git
+git remote add origin git@github.com:senyongas/Zubacx.git
 git push -u origin main
 ```
 
@@ -94,13 +94,13 @@ Keystatic can generate the app for you:
 1. Run `npm run dev` and open **http://localhost:4321/keystatic/setup**.
    (Temporarily set `storage` to GitHub — or just follow the on-screen flow — and
    Keystatic walks you through creating the app.)
-2. Approve the app on GitHub and install it on the `zubacx` repo.
+2. Approve the app on GitHub and install it on the `Zubacx` repo.
 3. Keystatic hands back four values. Put them in your host's environment (and in a
    local `.env` if you want to test GitHub mode locally). See [`.env.example`](.env.example):
 
    | Variable | What it is |
    | --- | --- |
-   | `PUBLIC_KEYSTATIC_REPO` | `owner/name` of the repo (e.g. `seven-fifteen/zubacx`) |
+   | `PUBLIC_KEYSTATIC_REPO` | `owner/name` of the repo (e.g. `senyongas/Zubacx`) |
    | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | the GitHub App's slug |
    | `KEYSTATIC_GITHUB_CLIENT_ID` | GitHub App client ID |
    | `KEYSTATIC_GITHUB_CLIENT_SECRET` | GitHub App client secret |

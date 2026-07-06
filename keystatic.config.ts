@@ -10,7 +10,7 @@ const categoryOptions = [
 // Storage: edit locally against the filesystem in dev (no auth, instant), and
 // commit through the GitHub App in production so the hosted admin writes back to
 // the repo. Set PUBLIC_KEYSTATIC_REPO to "owner/name" in your deploy environment.
-const repo = (import.meta.env.PUBLIC_KEYSTATIC_REPO ?? 'your-org/zubacx') as `${string}/${string}`;
+const repo = (import.meta.env.PUBLIC_KEYSTATIC_REPO ?? 'senyongas/Zubacx') as `${string}/${string}`;
 
 const storage = import.meta.env.DEV
   ? ({ kind: 'local' } as const)
