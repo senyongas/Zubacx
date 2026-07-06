@@ -109,23 +109,29 @@ Keystatic can generate the app for you:
    > Storage is chosen automatically: **local** in `dev`, **GitHub** in production
    > (see `keystatic.config.ts`). You don't edit the config for normal use.
 
-### 3. Deploy
+### 3. Deploy to Netlify
 
-The build produces a static site **and** a Node server for the admin:
+This repo is configured for **Netlify** (`@astrojs/netlify` + `netlify.toml`).
+The build emits static pages to the CDN and turns the Keystatic admin routes into
+a serverless function automatically — no `dist/` folder to upload by hand.
 
-```bash
-npm run build       # → dist/client (static) + dist/server (admin runtime)
-npm run start       # serves both;  HOST=0.0.0.0 PORT=8080 npm run start
-```
+1. In Netlify: **Add new site → Import an existing project → GitHub →
+   `senyongas/Zubacx`**. Build command `npm run build` and publish dir `dist`
+   are picked up from `netlify.toml`.
+2. **Site configuration → Environment variables** → add the five values from
+   step 2 (`PUBLIC_KEYSTATIC_REPO`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`,
+   `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
+   `KEYSTATIC_SECRET`).
+3. Deploy. Every push to `main` — including edits saved from `/keystatic` —
+   triggers an automatic rebuild.
 
-Deploy anywhere Node runs — Render, Railway, Fly.io, a container/VPS — with the
-five env vars above set. The public pages are served from `dist/client` as static
-files; `/keystatic` and `/api/keystatic/*` run on the Node server.
+> The marketing site goes live on the first deploy even before the env vars are
+> set; the `/keystatic` admin starts working once they're in place (the GitHub
+> App handles editor login).
 
-**Prefer serverless?** Swap the adapter in `astro.config.mjs` from `@astrojs/node`
-to `@astrojs/netlify` or `@astrojs/vercel` (`npm i @astrojs/vercel`) and deploy to
-that platform — static pages go to the CDN, the admin routes become functions. No
-other code changes are needed.
+**Other hosts:** swap the adapter in `astro.config.mjs` to `@astrojs/vercel`
+(serverless, same model) or `@astrojs/node` (a long-running Node server for
+Render / Railway / Fly / a VPS). Nothing else changes.
 
 ### How an edit flows
 

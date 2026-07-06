@@ -1,0 +1,17 @@
+# Netlify build configuration for the Zubacx site.
+# The @astrojs/netlify adapter handles the publish directory and turns the
+# Keystatic admin routes into serverless functions automatically.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Public marketing pages are static and safe to cache aggressively.
+# (The Keystatic admin routes are functions and are not affected by this.)
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
