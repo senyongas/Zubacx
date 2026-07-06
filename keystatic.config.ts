@@ -1,4 +1,5 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
+import { createElement } from 'react';
 
 const categoryOptions = [
   { label: 'Banking & Financial Solutions', value: 'banking' },
@@ -6,10 +7,28 @@ const categoryOptions = [
   { label: 'Security & Facility Management', value: 'security' },
 ];
 
+// Storage: edit locally against the filesystem in dev (no auth, instant), and
+// commit through the GitHub App in production so the hosted admin writes back to
+// the repo. Set PUBLIC_KEYSTATIC_REPO to "owner/name" in your deploy environment.
+const repo = (import.meta.env.PUBLIC_KEYSTATIC_REPO ?? 'your-org/zubacx') as `${string}/${string}`;
+
+const storage = import.meta.env.DEV
+  ? ({ kind: 'local' } as const)
+  : ({ kind: 'github', repo } as const);
+
 export default config({
-  storage: { kind: 'local' },
+  storage,
   ui: {
-    brand: { name: 'Zubacx CMS' },
+    brand: {
+      name: 'Zubacx CMS',
+      mark: () =>
+        createElement('img', {
+          src: '/brand/zubacx-logo.png',
+          alt: 'Zubacx',
+          height: 22,
+          style: { height: 22, width: 'auto' },
+        }),
+    },
     navigation: {
       Content: ['solutions', 'news', 'careers'],
       Company: ['industries', 'offices'],
